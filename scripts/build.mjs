@@ -13,6 +13,7 @@ import { readFile, writeFile, mkdir, cp, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { marked } from 'marked';
+import { createHash } from 'node:crypto';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -111,7 +112,15 @@ async function build() {
   const footer = meta.footer ? `<footer class="wrap"><p>${inline(meta.footer)}</p></footer>` : '';
   const rendered = (await Promise.all(sections.map(renderSection))).join('\n\n');
 
+  // Stamp asset links with a content hash so browsers fetch new CSS/JS after every change.
+  const stamp = async (rel) =>
+    createHash('sha256').update(await readFile(path.join(root, rel))).digest('hex').slice(0, 10);
+  const cssHash = await stamp('css/style.css');
+  const jsHash = await stamp('js/main.js');
+
   const page = template
+    .replace('href="css/style.css"', () => `href="css/style.css?v=${cssHash}"`)
+    .replace('src="js/main.js"', () => `src="js/main.js?v=${jsHash}"`)
     .replace('{{firstId}}', () => sections[0].id)
     .replace('{{nav}}', () => nav)
     .replace('{{header}}', () => header)
