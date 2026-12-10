@@ -1,0 +1,17 @@
+{
+  "name": "same-ai-different-answers",
+  "version": "1.0.0",
+  "private": true,
+  "description": "College Writing Project 4: a multimodal essay site built from content/essay.md",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "npm run build && npx --yes serve@14.2.4 dist"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "marked": "18.3.0"
+  }
+}

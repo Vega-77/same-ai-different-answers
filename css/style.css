@@ -1,0 +1,168 @@
+/* Same AI, Different Answers
+   VOICE: a student's essay, typed and then marked up by a teacher: calm, literate, a little handmade.
+   IDEA: the page is a sheet of ruled notebook paper; the body text sits on its blue rules.
+   PICTURE: printed-style figures (black bars, "Fig." captions) annotated in red pen.
+   COLOUR and TYPE: paper, black ink, one red pen. Fraunces headings, Newsreader text, Caveat only for pen notes.
+   LAYOUT: one reading column with a margin of pen notes to its right; stacks to one column on phones. */
+
+/* ---------- Tokens ---------- */
+:root{
+  color-scheme:light dark;
+  --paper:light-dark(#F5F0E4,#1B1915);
+  --ink:light-dark(#1F1B16,#ECE5D5);
+  --body:light-dark(#3A342C,#CFC6B4);
+  --muted:light-dark(#5C5448,#A99F8C);
+  --red:light-dark(#B8321C,#E8705A);
+  --rule:light-dark(rgba(110,150,200,.30),rgba(140,170,210,.13));
+  --margin:light-dark(#D9826F,#8A4436);
+  --hole:light-dark(#E4DCCB,#121110);
+  --tape:light-dark(rgba(233,223,194,.85),rgba(120,110,88,.55));
+  --line:32px;
+  --serif:'Newsreader',Georgia,serif;
+  --display:'Fraunces',Georgia,serif;
+  --pen:'Caveat','Brush Script MT',cursive;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+
+/* ---------- Base ---------- */
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scrollbar-color:var(--muted) var(--paper);caret-color:var(--red)}
+body{
+  margin:0;color:var(--body);font:18px/var(--line) var(--serif);overflow-x:clip;
+  background:var(--paper) repeating-linear-gradient(to bottom,transparent 0 calc(var(--line) - 1px),var(--rule) calc(var(--line) - 1px) var(--line));
+  background-attachment:local;
+}
+::selection{background:color-mix(in srgb,var(--red) 22%,transparent);color:var(--ink)}
+a{color:var(--ink);text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+a:hover{color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:2px}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Skip link: hidden until it gets keyboard focus */
+.skip{position:absolute;left:136px;top:8px;z-index:10;padding:8px 14px;background:var(--paper);border:2px solid var(--ink);transform:translateY(-200%)}
+.skip:focus{transform:none}
+
+/* ---------- Notebook sheet: margin line and punched holes ---------- */
+.margin{position:fixed;inset:0 auto 0 96px;width:3px;background:var(--margin);pointer-events:none;z-index:0}
+.holes{
+  position:fixed;left:30px;top:0;bottom:0;width:36px;pointer-events:none;
+  background:radial-gradient(circle at 18px 18px,var(--hole) 17px,color-mix(in srgb,var(--ink) 14%,transparent) 18px,transparent 19px) 0 15vh/36px 35vh repeat-y;
+}
+.wrap{position:relative;z-index:1;padding-left:136px;padding-right:max(5vw,24px)}
+.col{max-width:680px}
+@media (max-width:700px){
+  .margin{left:22px}
+  .holes{display:none}
+  .wrap{padding-left:44px;padding-right:20px}
+  .skip{left:44px}
+}
+
+/* ---------- Section menu ---------- */
+.toc{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:2px solid var(--ink)}
+.toc .in{display:flex;gap:28px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.toc a{flex:none;font-size:17px;text-decoration:none;color:var(--body);padding:6px 0;min-height:44px;display:flex;align-items:center}
+.toc a:hover,.toc a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red)}
+@media (max-width:900px){.toc{position:static}}
+
+/* ---------- Header ---------- */
+header{padding-top:clamp(48px,8vw,104px);padding-bottom:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px 56px;align-items:end}
+@media (min-width:1180px){
+  header{grid-template-columns:minmax(0,1fr) 260px}
+  header .hl{grid-column:1}
+  header .pen{grid-column:2;grid-row:1;font-size:34px;margin:0 0 40px}
+}
+@media (max-width:1179px){header .pen{font-size:28px;margin:0}}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(44px,8vw,104px);line-height:1;letter-spacing:-.02em;color:var(--ink);margin:0;text-wrap:balance;max-width:16ch}
+.sub{font-size:clamp(22px,2.6vw,30px);line-height:1.3;font-style:italic;color:var(--ink);margin:24px 0 0;max-width:36ch;text-wrap:balance}
+.sub em{font-style:normal;font-weight:600;color:var(--red)}
+.by{margin:24px 0 0;color:var(--muted);font-size:17px}
+
+/* ---------- Essay text ---------- */
+main{padding-bottom:96px}
+section{padding-top:64px}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,4vw,44px);line-height:1.05;color:var(--ink);margin:0 0 var(--line);text-wrap:balance}
+p{margin:0 0 var(--line);text-wrap:pretty}
+
+/* Red pen: notes in the margin, takeaways on figures */
+.pen{font-family:var(--pen);font-weight:700;font-size:26px;line-height:1.05;color:var(--red);transform:rotate(-2deg)}
+@media (min-width:1180px){
+  .col{position:relative}
+  .pen.side{position:absolute;left:calc(100% + 48px);width:240px;margin:0}
+}
+@media (max-width:1179px){.pen.side{margin:0 0 20px;padding-left:14px;border-left:2px dashed var(--red);transform:none}}
+
+/* Dashed red box: a part still to be written */
+.todo{border:2px dashed var(--red);border-radius:4px;padding:18px 20px;margin:0 0 var(--line);transform:none}
+.todo span{display:block;font-family:var(--serif);font-weight:400;font-size:17px;line-height:1.5;color:var(--body);margin-top:6px}
+
+/* ---------- Printed figures ---------- */
+.fig{margin:8px 0 var(--line);border-top:3px solid var(--ink);padding-top:14px}
+.fig figcaption{font-style:italic;color:var(--ink);font-size:19px;line-height:1.35;margin-bottom:20px}
+.figfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;margin-top:16px}
+.src{font-size:15px;line-height:1.4;font-style:italic;color:var(--muted);margin:0}
+.figfoot .pen{font-size:30px;margin:0;display:flex;align-items:center;gap:8px}
+
+/* Bar charts: black bars, one in red */
+.bars{display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 56px;align-items:center;gap:14px;font-size:17px;line-height:1.2}
+.bar .t{display:block;height:30px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.bar .f{display:block;height:30px;width:var(--w);background:var(--ink);transform-origin:left}
+.bar b{color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.bar.hi .f{background:var(--red)}
+.grow .f{animation:grow .9s cubic-bezier(.16,1,.3,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+@media (max-width:520px){.bar{grid-template-columns:minmax(0,112px) minmax(0,1fr) 48px;font-size:15px}}
+
+/* Flowchart: steps inked by hand, the revise loop in red pen */
+.flow{display:grid;gap:22px}
+.path .lbl{font-style:italic;font-size:17px;line-height:1.3;color:var(--muted);margin:0 0 10px}
+.steps{list-style:none;margin:0;padding:0;display:flex;align-items:center}
+.steps li{display:flex;align-items:center}
+.step{
+  position:relative;display:block;padding:9px 14px;font-size:17px;line-height:1.25;color:var(--ink);background:var(--paper);
+  border:2px solid var(--ink);border-radius:14px 4px 12px 5px / 5px 12px 4px 14px;
+}
+.path.short .step{border-style:dashed}
+.arw{flex:none;width:40px;height:22px;color:var(--ink);margin:0 4px}
+.again{position:absolute;right:-18px;top:-34px;display:flex;align-items:flex-end;gap:2px;font-family:var(--pen);font-weight:700;font-size:24px;line-height:1;color:var(--red);transform:rotate(-4deg);white-space:nowrap}
+.again svg{width:34px;height:30px}
+.path.long{padding-top:22px}
+@media (max-width:640px){
+  .steps{flex-direction:column;align-items:flex-start}
+  .steps li{flex-direction:column;align-items:flex-start}
+  .arw{transform:rotate(90deg);margin:6px 0 6px 12px;width:32px}
+  .again{right:auto;left:calc(100% + 8px);top:-6px}
+  .path.long{padding-top:0}
+}
+
+/* Media slot: a photo taped onto the page */
+.media{margin:8px 0 var(--line)}
+.slot{margin:0 0 12px;border:2px dashed color-mix(in srgb,var(--ink) 35%,transparent);aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:24px;position:relative}
+.slot::before,.slot::after{content:"";position:absolute;width:84px;height:26px;background:var(--tape);top:-12px;transform:rotate(-4deg)}
+.slot::before{left:16px}
+.slot::after{right:16px;transform:rotate(5deg)}
+.slot p{margin:0;font-size:17px;line-height:1.5;color:var(--muted);max-width:34ch}
+.media figcaption{font-style:italic;color:var(--ink);font-size:17px;line-height:1.35}
+
+/* First-person quote */
+.quote{margin:0 0 var(--line);padding:4px 0 4px 24px;border-left:3px solid var(--ink)}
+.quote p{font-family:var(--display);font-size:clamp(22px,2.4vw,28px);line-height:1.3;color:var(--ink);margin:0 0 10px}
+.quote cite{font-style:normal;color:var(--muted);font-size:16px}
+
+/* ---------- Works cited: hanging indent ---------- */
+.cited p{padding-left:2em;text-indent:-2em;line-height:var(--line)}
+.cited p a{overflow-wrap:anywhere}
+
+/* ---------- Footer ---------- */
+footer{border-top:2px solid var(--ink);padding-top:20px;padding-bottom:48px;color:var(--muted);font-size:16px}
+footer p{margin:0}
+
+/* Red-pen marker for spots Alex still writes himself */
+.add{background:none;color:var(--red);font-family:'Caveat','Brush Script MT',cursive;font-weight:700;font-size:24px;line-height:1.1;border-bottom:2px dashed var(--red)}
+
+/* Meaningful-question statement under the subtitle, and heading subtitles */
+.mq{margin:24px 0 0;max-width:46ch;font-size:clamp(19px,2vw,22px);line-height:1.4;color:var(--ink);padding:14px 18px;border:2px solid var(--ink);background:var(--paper)}
+.mq b{display:block;font-family:'Caveat','Brush Script MT',cursive;font-size:26px;line-height:1;color:var(--red);margin-bottom:6px}
+.hsub{display:block;margin-top:8px;font-family:var(--serif,'Newsreader',Georgia,serif);font-style:italic;font-weight:400;font-size:clamp(20px,2.2vw,26px);line-height:1.25;color:var(--body)}
