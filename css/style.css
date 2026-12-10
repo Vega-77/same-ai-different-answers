@@ -166,3 +166,25 @@ footer p{margin:0}
 .mq{margin:24px 0 0;max-width:46ch;font-size:clamp(19px,2vw,22px);line-height:1.4;color:var(--ink);padding:14px 18px;border:2px solid var(--ink);background:var(--paper)}
 .mq b{display:block;font-family:'Caveat','Brush Script MT',cursive;font-size:26px;line-height:1;color:var(--red);margin-bottom:6px}
 .hsub{display:block;margin-top:8px;font-family:var(--serif,'Newsreader',Georgia,serif);font-style:italic;font-weight:400;font-size:clamp(20px,2.2vw,26px);line-height:1.25;color:var(--body)}
+
+/* Page map: a scaled copy of the whole paper in the empty right margin, with a red-pen frame
+   marking what is on screen. Drag or click it to move through the essay. Wide screens only. */
+.minimap{display:none}
+@media (min-width:1240px){
+  header{grid-template-columns:minmax(0,1fr)}
+  header .pen{grid-column:1;grid-row:auto;font-size:34px;margin:8px 0 0}
+  .minimap{display:flex;flex-direction:column;gap:10px;position:fixed;z-index:4;top:92px;bottom:28px;
+    width:clamp(180px,16vw,240px);right:max(32px,calc((100vw - 816px - clamp(180px,16vw,240px)) / 2))}
+  .mm-view{position:relative;flex:1;min-height:0;overflow:hidden;border:2px solid var(--ink);background:var(--paper);
+    cursor:grab;touch-action:none;box-shadow:0 6px 18px -10px color-mix(in srgb,var(--ink) 45%,transparent)}
+  .mm-view.dragging{cursor:grabbing}
+  .mm-track{position:absolute;left:0;top:0;width:100%;will-change:transform}
+  .mm-page{width:900px;transform-origin:0 0;pointer-events:none;user-select:none;
+    background:linear-gradient(to right,transparent 95px,var(--margin) 95px,var(--margin) 99px,transparent 99px),
+      repeating-linear-gradient(to bottom,transparent 0 calc(var(--line) - 1px),var(--rule) calc(var(--line) - 1px) var(--line))}
+  .mm-page main{padding-bottom:40px}
+  .mm-page .pen.side{display:none}
+  .mm-frame{position:absolute;left:3px;right:3px;top:0;border:2.5px solid var(--red);border-radius:2px;
+    background:color-mix(in srgb,var(--red) 7%,transparent);pointer-events:none}
+  .mm-cap{margin:0;font-family:var(--pen);font-weight:700;font-size:22px;line-height:1;color:var(--red);transform:rotate(-2deg)}
+}
