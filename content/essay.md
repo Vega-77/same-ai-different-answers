@@ -4,7 +4,7 @@ subtitle: Why people get such different results from the same tools, and whether
 question: Why do people get such different results from the same AI, and is using AI well the same as using it ethically?
 byline: Alex Vega · College Writing, Project 4
 note: AI designed this page. Did you notice?
-footer: By Alex Vega. Planned, drafted, and designed with help from Claude (see Works cited).
+footer: By Alex Vega. Planned, drafted, and designed with help from Claude.
 ---
 
 ## Introduction {#intro sub="Same Tool, Different Results"}
@@ -62,8 +62,6 @@ Chirikov, Igor, et al. “Generative AI Use and Misuse Call for Assessment Refor
 Kapoor, Maya L. “The Largest Study of AI Use by Undergrads Is In, Revealing Disparities in Access — and in Cheating.” *University of California*, 28 May 2026, [www.universityofcalifornia.edu/news/largest-study-ai-use-undergrads-revealing-disparities-access-and-cheating](https://www.universityofcalifornia.edu/news/largest-study-ai-use-undergrads-revealing-disparities-access-and-cheating).
 
 Kelly, Andrew, et al. “Generative Artificial Intelligence: University Student Awareness, Experience, and Confidence in Use across Disciplines.” *Journal of University Teaching and Learning Practice*, vol. 20, no. 6, 2023, article 12, [https://doi.org/10.53761/1.20.6.12](https://doi.org/10.53761/1.20.6.12).
-
-“Plan and draft an essay in my voice from my sources and rough draft” prompt. *Claude*, Claude Opus 5.5 version, Anthropic, 9 Dec. 2026, claude.ai.
 
 Sidoti, Olivia, and Colleen McClain. “34% of U.S. Adults Have Used ChatGPT, About Double the Share in 2023.” *Pew Research Center*, 25 June 2025, [www.pewresearch.org/short-reads/2025/06/25/34-of-us-adults-have-used-chatgpt-about-double-the-share-in-2023/](https://www.pewresearch.org/short-reads/2025/06/25/34-of-us-adults-have-used-chatgpt-about-double-the-share-in-2023/).
 
